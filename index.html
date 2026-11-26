@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kelly Rodrigues | Portfólio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 15% 15%, #182653 0%, transparent 30%),
+                radial-gradient(circle at 85% 65%, #17244b 0%, transparent 35%),
+                #080F2B;
+
+            color: #FFFFFF;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ESTRELINHAS */
+
+        .estrela {
+            position: fixed;
+            color: #FFFFFF;
+            font-size: 13px;
+            opacity: 0.6;
+            animation: piscar 3s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .estrela:nth-child(1) {
+            top: 12%;
+            left: 8%;
+        }
+
+        .estrela:nth-child(2) {
+            top: 30%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+
+        .estrela:nth-child(3) {
+            top: 70%;
+            left: 15%;
+            animation-delay: 1.5s;
+        }
+
+        .estrela:nth-child(4) {
+            top: 85%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .estrela:nth-child(5) {
+            top: 50%;
+            left: 50%;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes piscar {
+            0%, 100% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+
+            50% {
+                opacity: 0.9;
+                transform: scale(1.3);
+            }
+        }
+
+        /* CONTEÚDO PRINCIPAL */
+
+        main {
+            width: 100%;
+            max-width: 1100px;
+            margin: auto;
+            padding: 80px 30px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* TÍTULO SUPERIOR */
+
+        .titulo-principal {
+            text-align: center;
+            margin-bottom: 65px;
+        }
+
+        .titulo-principal .pequeno-titulo {
+            color: #C0C0C0;
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            animation: aparecer 1.2s ease both;
+        }
+
+        .titulo-principal h1 {
+            font-family: 'Bodoni Moda', serif;
+            color: #B8D8F8;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 500;
+            text-shadow: 0 0 20px rgba(184, 216, 248, 0.2);
+            animation: aparecer 1.2s ease both;
+        }
+
+        /* APRESENTAÇÃO */
+
+        .apresentacao {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 65px;
+            margin-bottom: 110px;
+            animation: aparecer 1.5s ease;
+        }
+
+        /* FOTO UM POUCO MAIS ALTA */
+
+        .moldura-foto {
+            width: 290px;
+            height: 330px;
+            flex-shrink: 0;
+            padding: 7px;
+            border: 1px solid #B8D8F8;
+            border-radius: 18px;
+            box-shadow: 0 0 25px rgba(184, 216, 248, 0.15);
+            animation: flutuar 4s ease-in-out infinite;
+        }
+
+        .foto-perfil {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        @keyframes flutuar {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* NOME E PROFISSÃO */
+
+        .texto-apresentacao {
+            max-width: 450px;
+        }
+
+        .texto-apresentacao h2 {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 3rem;
+            font-weight: 500;
+            color: #B8D8F8;
+            margin-bottom: 15px;
+        }
+
+        .texto-apresentacao .profissao {
+            color: #B8D8F8;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            line-height: 1.8;
+        }
+
+        /* LINHA DELICADA */
+
+        .linha {
+            width: 55px;
+            height: 1px;
+            background: linear-gradient(
+                to right,
+                transparent,
+                #B8D8F8,
+                transparent
+            );
+            margin: 22px 0;
+            opacity: 0.8;
+        }
+
+        /* PROJETOS */
+
+        .secao-projetos {
+            text-align: center;
+            margin-bottom: 90px;
+        }
+
+        .secao-projetos h2 {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 2.5rem;
+            font-weight: 500;
+            color: #B8D8F8;
+            margin-bottom: 15px;
+        }
+
+        .descricao-projetos {
+            color: #DCE5F5;
+            font-size: 0.9rem;
+            margin-bottom: 45px;
+            line-height: 1.8;
+        }
+
+        .lista-projetos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .cartao-projeto {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(184, 216, 248, 0.35);
+            border-radius: 15px;
+            padding: 15px;
+            transition: 0.4s ease;
+            text-align: left;
+        }
+
+        .cartao-projeto:hover {
+            transform: translateY(-10px);
+            border-color: #B8D8F8;
+            box-shadow: 0 10px 30px rgba(184, 216, 248, 0.12);
+        }
+
+        .cartao-projeto img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .cartao-projeto h3 {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 1.4rem;
+            color: #B8D8F8;
+            margin-bottom: 10px;
+        }
+
+        .cartao-projeto p {
+            color: #DCE5F5;
+            font-size: 0.82rem;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tags span {
+            color: #B8D8F8;
+            border: 1px solid rgba(184, 216, 248, 0.4);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+        }
+
+        .cartao-projeto a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* FRASE FINAL */
+
+        .frase-final {
+            text-align: center;
+            margin: 80px 0 60px;
+        }
+
+        .frase-final p {
+            font-family: 'Bodoni Moda', serif;
+            color: #B8D8F8;
+            font-size: 1.6rem;
+            font-style: italic;
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid rgba(184, 216, 248, 0.2);
+            color: #C0C0C0;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        /* ANIMAÇÃO DE ENTRADA */
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CELULAR E TABLET */
+
+        @media (max-width: 800px) {
+            main {
+                padding: 55px 20px 30px;
+            }
+
+            .titulo-principal {
+                margin-bottom: 45px;
+            }
+
+            .apresentacao {
+                flex-direction: column;
+                gap: 35px;
+                text-align: center;
+                margin-bottom: 80px;
+            }
+
+            .moldura-foto {
+                width: 250px;
+                height: 285px;
+            }
+
+            .texto-apresentacao {
+                text-align: center;
+            }
+
+            .texto-apresentacao h2 {
+                font-size: 2.5rem;
+            }
+
+            .linha {
+                margin: 20px auto;
+            }
+
+            .lista-projetos {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+                margin: auto;
+            }
+
+            .secao-projetos h2 {
+                font-size: 2.2rem;
+            }
+        }
+        em {font-family: 'Bodoni Moda', serif;
+            font-style: italic;
+            color: #B8D8F8;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ESTRELINHAS DECORATIVAS -->
+
+    <div class="estrela">✦</div>
+    <div class="estrela">✧</div>
+    <div class="estrela">✦</div>
+    <div class="estrela">✧</div>
+    <div class="estrela">✦</div>
+
+    <main>
+
+        <!-- TÍTULO DE APRESENTAÇÃO -->
+
+        <section class="titulo-principal">
+
+            <p class="pequeno-titulo">UM POUCO SOBRE MIM</p>
+
+            <h1>Bem-vindos ao meu universo!</h1>
+
+        </section>
+
+        <!-- FOTO E NOME -->
+
+        <section class="apresentacao">
+
+            <div class="moldura-foto">
+
+                <img
+                    src="imagens/minha foto.jpeg"
+                    alt="Foto de Kelly Rodrigues"
+                    class="foto-perfil"
+                >
+
+            </div>
+
+            <div class="texto-apresentacao">
+
+                <h2>Kelly Rodrigues</h2>
+
+                <p class="profissao">
+                    Estudante de Desenvolvimento de Sistemas
+                </p>
+
+                <div class="linha"></div>
+
+            </div>
+
+        </section>
+
+        <!-- MEUS PROJETOS -->
+
+        <section class="secao-projetos">
+
+            <h2>Meus Projetos</h2>
+
+            <p class="descricao-projetos">
+                Um pouquinho do que venho aprendendo e desenvolvendo
+                durante minha jornada na tecnologia.
+            </p>
+
+            <div class="lista-projetos">
+
+                <!-- PROJETO 1 -->
+
+                <div class="cartao-projeto">
+
+                    <a href="https://umlugarbemlongedaqui.vercel.app" target="_blank">
+
+                        <img
+                            src="imagens/um lugar bem longe daqui papel.jpg"
+                            alt="Imagem do projeto 1"
+                        >
+
+                        <h3>Um Lugar Bem Longe Daqui</h3>
+
+                    </a>
+
+                    <p>
+                    Projeto inspirado no livro e no filme <em>Um Lugar Bem Longe Daqui</em>, unindo drama, romance e mistério.
+
+
+                    </p>
+
+                    <div class="tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                    </div>
+
+                </div>
+
+                <!-- PROJETO 2 -->
+
+                <div class="cartao-projeto">
+
+                    <a href="https://diariodeumvampiro.vercel.app" target="_blank">
+
+                        <img
+                            src="imagens/the-vampire-diaries papel.jpg"
+                            alt="Imagem do projeto 2"
+                        >
+
+                        <h3>The Vampire Diares</h3>
+
+                    </a>
+
+                    <p>
+                      Projeto inspirado na série <em>The Vampire Diares</em>, reunindo mistério, romance e fantasia em uma experiência visual.
+                    </p>
+
+                    <div class="tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                    </div>
+
+                </div>
+
+                <!-- PROJETO 3 -->
+
+                <div class="cartao-projeto">
+
+                    <a href="https://outerbanks-nine.vercel.app" target="_blank">
+
+                        <img
+                            src="imagens/outer banks papel.jpg"
+                            alt="Imagem do projeto 3"
+                        >
+
+                        <h3>Outer Banks</h3>
+
+                    </a>
+
+                    <p>
+                    Projeto inspirado na série <em>Outer Banks</em>, trazendo aventura, mistério, amizade e descobertas em uma experiência visual.
+                    </p>
+
+                    <div class="tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FRASE FINAL -->
+
+        <section class="frase-final">
+
+            <p>
+                "Que a curiosidade seja sempre maior que o medo."
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <p>© 2026 Kelly Rodrigues | Feito com criatividade e dedicação.</p>
+
+    </footer>
+
+</body>
+
+</html>
